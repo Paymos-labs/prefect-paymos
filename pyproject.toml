@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prefect-paymos"
+version = "1.0.0"
+description = "Official Prefect 3 integration for the Paymos custodial crypto payment processor (invoices, payment channels, refunds, balances, payouts, and webhook verification)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Paymos Labs", email = "support@paymos.io" },
+]
+dependencies = [
+  "prefect>=3.0.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.0.0",
+]
+keywords = [
+  "prefect",
+  "prefect-collection",
+  "paymos",
+  "payments",
+  "crypto",
+  "stablecoins",
+  "usdt",
+  "usdc",
+  "payouts",
+  "webhooks",
+  "workflows",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Office/Business :: Financial",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "build>=1.2.1",
+  "twine>=6.1.0",
+]
+
+[project.urls]
+Homepage = "https://paymos.io"
+Documentation = "https://paymos.io/docs/server-sdks"
+Repository = "https://github.com/Paymos-labs/prefect-paymos"
+Issues = "https://github.com/Paymos-labs/prefect-paymos/issues"
+Changelog = "https://github.com/Paymos-labs/prefect-paymos/blob/main/CHANGELOG.md"
+
+[project.entry-points."prefect.collections"]
+prefect_paymos = "prefect_paymos"
+
+[tool.hatch.build.targets.wheel]
+packages = ["prefect_paymos"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/prefect_paymos",
+  "/tests",
+  "/docs",
+  "/README.md",
+  "/CHANGELOG.md",
+  "/LICENSE",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
